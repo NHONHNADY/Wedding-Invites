@@ -32,14 +32,46 @@
       <source src="audio/wedding-song.mp3" type="audio/mpeg" />
     </audio>
 
+    <!-- NAVIGATION MENU (Top on Desktop, Bottom on Mobile) -->
+    <nav class="main-nav" aria-label="Primary Navigation">
+      <a href="#home" class="nav-item active" data-i18n="nav_home">
+        <span class="nav-icon">🏠</span>
+        <span class="nav-label">ទំព័រដើម</span>
+      </a>
+      <a href="#location" class="nav-item" data-i18n="nav_location">
+        <span class="nav-icon">📍</span>
+        <span class="nav-label">ទីតាំង</span>
+      </a>
+      <a href="#gallery" class="nav-item" data-i18n="nav_gallery">
+        <span class="nav-icon">🖼️</span>
+        <span class="nav-label">រូបភាព</span>
+      </a>
+      <a href="#qrcode" class="nav-item" data-i18n="nav_qr">
+        <span class="nav-icon">💳</span>
+        <span class="nav-label">QR Code</span>
+      </a>
+      <a href="#wishes" class="nav-item" data-i18n="nav_comment">
+        <span class="nav-icon">💬</span>
+        <span class="nav-label">សារជូនពរ</span>
+      </a>
+    </nav>
+
     <!-- Floating Controls -->
     <div class="floating-controls">
+      <button
+        id="langBtn"
+        class="float-btn lang-btn"
+        title="Switch Language / ប្តូរភាសា"
+      >
+        EN
+      </button>
       <button id="musicBtn" class="float-btn" title="Play / Pause Music">
         🔇
       </button>
+      <!-- Hidden by default for guests! Shown only with ?admin=1 -->
       <button
         id="adminBtn"
-        class="float-btn"
+        class="float-btn hidden"
         title="Admin: Edit Guest, Images & Song"
       >
         ⚙️
@@ -50,11 +82,15 @@
     <main class="invite-wrapper">
       <!-- 1. HERO SECTION -->
       <section class="section hero-section" id="home">
-        <h1 class="kh-title glow-text">សិរីមង្គលអាពាហ៍ពិពាហ៍</h1>
+        <h1 class="kh-title glow-text" data-i18n="hero_title">
+          សិរីមង្គលអាពាហ៍ពិពាហ៍
+        </h1>
 
         <div class="hero-spacer"></div>
 
-        <p class="sub-heading glow-text">សូមគោរពអញ្ជើញ</p>
+        <p class="sub-heading glow-text" data-i18n="hero_invite">
+          សូមគោរពអញ្ជើញ
+        </p>
         <div class="gold-pill guest-banner">
           <span id="guestNameDisplay">លោក ញ៉ាញ់ ណាឌី និងហាន់នី</span>
         </div>
@@ -67,8 +103,8 @@
         <a href="#details" class="scroll-pill">
           <span class="hand-icon">👆</span>
           <span>
-            <strong>សូមអូសចុះក្រោម</strong><br />
-            <small>Scroll down</small>
+            <strong data-i18n="scroll_kh">សូមអូសចុះក្រោម</strong><br />
+            <small data-i18n="scroll_en">Scroll down</small>
           </span>
         </a>
       </section>
@@ -77,19 +113,21 @@
       <section class="section" id="details">
         <div class="couple-names">
           <div class="name-col">
-            <span class="label">កូនប្រុស</span>
-            <h2 class="kh-name">ញ៉ូញ ណាឌី</h2>
+            <span class="label" data-i18n="groom_label">កូនប្រុស</span>
+            <h2 class="kh-name" data-i18n="groom_name">ញ៉ូញ ណាឌី</h2>
           </div>
           <div class="heart-divider">♡</div>
           <div class="name-col">
-            <span class="label">កូនស្រី</span>
-            <h2 class="kh-name">អេង ពីសី</h2>
+            <span class="label" data-i18n="bride_label">កូនស្រី</span>
+            <h2 class="kh-name" data-i18n="bride_name">អេង ពីសី</h2>
           </div>
         </div>
 
-        <h3 class="section-heading">យើងខ្ញុំមានកិត្តិយសសូមគោរព<br />អញ្ជើញ</h3>
+        <h3 class="section-heading" data-i18n="invite_heading">
+          យើងខ្ញុំមានកិត្តិយសសូមគោរព<br />អញ្ជើញ
+        </h3>
 
-        <p class="body-copy">
+        <p class="body-copy" data-i18n="invite_body">
           សម្តេច ទ្រង់ ឯកឧត្តម លោកជំទាវ លោកអ្នកឧកញ៉ា អ្នកឧកញ៉ា ឧកញ៉ា លោក លោកស្រី
           អ្នកនាង កញ្ញា ព្រមទាំងប្រិយមិត្តអញ្ជើញចូលរួមជាអធិបតី
           និងជាភ្ញៀវកិត្តិយស ដើម្បីប្រសិទ្ធពរជ័យសិរីសួស្តី ជ័យមង្គល
@@ -99,49 +137,57 @@
         <div class="ornament-divider"><span></span><b>✦</b><span></span></div>
 
         <div class="big-date">
-          <div class="month">ខែមិនា</div>
+          <div class="month" data-i18n="big_month">ខែមិនា</div>
           <div class="date-row">
-            <span class="day-text">ថ្ងៃសៅរ៍</span>
-            <span class="day-num">១៣</span>
-            <span class="time-text">ម៉ោង ៥ ល្ងាច</span>
+            <span class="day-text" data-i18n="big_day">ថ្ងៃសៅរ៍</span>
+            <span class="day-num" data-i18n="big_num">១៣</span>
+            <span class="time-text" data-i18n="big_time">ម៉ោង ៥ ល្ងាច</span>
           </div>
-          <div class="year">២០២៧</div>
+          <div class="year" data-i18n="big_year">២០២៧</div>
         </div>
       </section>
 
       <!-- 3. COUNTDOWN & LOCATION SECTION -->
       <section class="section" id="countdown-section">
-        <h3 class="section-heading">ចំនួនថ្ងៃរាប់ថយក្រោយ</h3>
-        <p class="date-text small">
-          ថ្ងៃសៅរ៍ ១៣កើត ខែបុស្ស ឆ្នាំមមី អដ្ឋស័ក ព.ស.២៥៧០<br />
-          ត្រូវនឹងថ្ងៃទី២០ ខែមីនា ឆ្នាំ២០២៥ វេលាម៉ោង ៥:០០ ល្ងាច
+        <h3 class="section-heading" data-i18n="countdown_heading">
+          ចំនួនថ្ងៃរាប់ថយក្រោយ
+        </h3>
+        <p class="date-text small" data-i18n="countdown_date">
+          ថ្ងៃសៅរ៍ ១៣កើត ខែផល្គុន ឆ្នាំមមី អដ្ឋស័ក ព.ស.២៥៧០<br />
+          ត្រូវនឹងថ្ងៃទី២០ ខែមីនា ឆ្នាំ២០២៧ វេលាម៉ោង ៥:០០ ល្ងាច
         </p>
 
         <div class="countdown-grid">
           <div class="cd-box">
             <span id="cdDays">00</span>
-            <small>ថ្ងៃ</small>
+            <small data-i18n="cd_days">ថ្ងៃ</small>
           </div>
           <div class="cd-box">
             <span id="cdHours">00</span>
-            <small>ម៉ោង</small>
+            <small data-i18n="cd_hours">ម៉ោង</small>
           </div>
           <div class="cd-box">
             <span id="cdMinutes">00</span>
-            <small>នាទី</small>
+            <small data-i18n="cd_minutes">នាទី</small>
           </div>
           <div class="cd-box">
             <span id="cdSeconds">00</span>
-            <small>វិនាទី</small>
+            <small data-i18n="cd_seconds">វិនាទី</small>
           </div>
         </div>
 
-        <button id="addCalendarBtn" class="gold-pill action-btn">
+        <button
+          id="addCalendarBtn"
+          class="gold-pill action-btn"
+          data-i18n="btn_calendar"
+        >
           កត់ចូលក្នុងប្រតិទិនអ្នក
         </button>
 
-        <h3 class="section-heading mt-lg">ទីតាំងកម្មវិធី</h3>
-        <p class="body-copy">
+        <h3 class="section-heading mt-lg" id="location" data-i18n="loc_heading">
+          ទីតាំងកម្មវិធី
+        </h3>
+        <p class="body-copy" data-i18n="loc_address">
           ភូមិត្រពាំងអូល ឃុំព្រៃព្នាយ ស្រុកសំរោងទង ខេត្តកំពង់ស្ពឺ
         </p>
 
@@ -159,6 +205,7 @@
           href="https://maps.app.goo.gl/XRNV1rngtbdcMd619"
           target="_blank"
           rel="noopener"
+          data-i18n="btn_map"
         >
           មើលក្នុង Google Map
         </a>
@@ -166,7 +213,7 @@
 
       <!-- 4. PHOTO GALLERY SECTION -->
       <section class="section" id="gallery">
-        <h3 class="section-heading">កម្រងរូបភាព</h3>
+        <h3 class="section-heading" data-i18n="gallery_heading">កម្រងរូបភាព</h3>
         <div class="gallery-grid">
           <div class="gallery-item">
             <img id="galImg1" src="images/gallery-1.jpeg" alt="Pre-wedding 1" />
@@ -186,8 +233,10 @@
       <!-- 5. THANK YOU & KHQR SECTION -->
       <section class="section" id="thanks">
         <div class="ornament-divider"><span></span><b>✦</b><span></span></div>
-        <h3 class="section-heading">សូមអរគុណ និងសូមអភ័យទោស</h3>
-        <p class="body-copy">
+        <h3 class="section-heading" data-i18n="thanks_heading">
+          សូមអរគុណ និងសូមអភ័យទោស
+        </h3>
+        <p class="body-copy" data-i18n="thanks_body">
           យើងខ្ញុំទាំងពីរ សូមថ្លែងអំណរគុណ យ៉ាងជ្រាលជ្រៅ ចំពោះវត្តមាន
           ដ៏ឧត្តុង្គឧត្តមរបស់ សម្តេច ឯកឧត្តម លោកជំទាវ លោកអ្នកឧកញ៉ា អ្នកឧកញ៉ា
           ឧកញ៉ា លោក លោកស្រី អ្នកនាង កញ្ញា ដែលបាន អញ្ជើញចូលរួមជា កិត្តិយស
@@ -196,11 +245,15 @@
           ដោយការរាប់អានដ៏ខ្ពង់ខ្ពស់ពីយើងខ្ញុំ។
         </p>
 
-        <h3 class="section-heading mt-lg">ចងដៃតាមរយៈ KHQR</h3>
+        <h3 class="section-heading mt-lg" id="qrcode" data-i18n="qr_heading">
+          ចងដៃតាមរយៈ KHQR
+        </h3>
 
         <div class="qr-toggle">
           <button class="qr-tab active" data-currency="usd">USD</button>
-          <button class="qr-tab" data-currency="khr">រៀល</button>
+          <button class="qr-tab" data-currency="khr" data-i18n="qr_khr">
+            រៀល
+          </button>
         </div>
 
         <div class="khqr-card">
@@ -210,10 +263,12 @@
           <img id="khqrImage" src="images/khqr-usd.jpg" alt="ACLEDA KHQR" />
           <div class="khqr-accounts">
             <div class="acct-row">
-              <span>គណនី KHR:</span> <strong>096 396 8912</strong>
+              <span data-i18n="acct_khr">គណនី KHR:</span>
+              <strong>096 396 8912</strong>
             </div>
             <div class="acct-row">
-              <span>គណនី USD:</span> <strong>096 396 8912</strong>
+              <span data-i18n="acct_usd">គណនី USD:</span>
+              <strong>096 396 8912</strong>
             </div>
           </div>
           <div class="khqr-footer">ACLEDA BANK</div>
@@ -223,10 +278,10 @@
       <!-- 6. RSVP, WISHES & FOOTER SECTION -->
       <section class="section" id="wishes">
         <div class="ornament-divider"><span></span><b>✦</b><span></span></div>
-        <h3 class="section-heading">សារជូនពរ</h3>
+        <h3 class="section-heading" data-i18n="wishes_heading">សារជូនពរ</h3>
 
         <form id="wishForm" class="glass-card">
-          <p class="form-title">បញ្ជាក់ពីវត្តមានអ្នក</p>
+          <p class="form-title" data-i18n="form_title">បញ្ជាក់ពីវត្តមានអ្នក</p>
 
           <input
             type="text"
@@ -239,11 +294,11 @@
           <div class="attendance-group">
             <label class="att-pill">
               <input type="radio" name="attendance" value="ចូលរួម" checked />
-              <span>✓ ចូលរួម</span>
+              <span data-i18n="att_yes">✓ ចូលរួម</span>
             </label>
             <label class="att-pill decline">
               <input type="radio" name="attendance" value="បដិសេធ" />
-              <span>✕ បដិសេធ</span>
+              <span data-i18n="att_no">✕ បដិសេធ</span>
             </label>
           </div>
 
@@ -255,7 +310,11 @@
             required
           ></textarea>
 
-          <button type="submit" class="gold-pill action-btn full-w">
+          <button
+            type="submit"
+            class="gold-pill action-btn full-w"
+            data-i18n="btn_send"
+          >
             ផ្ញើសារ
           </button>
         </form>
@@ -264,7 +323,7 @@
 
         <!-- UPDATED FOOTER -->
         <footer class="footer-note">
-          <p class="footer-title">រចនាធៀបឌីជីថល ដោយ</p>
+          <p class="footer-title" data-i18n="footer_title">រចនាធៀបឌីជីថល ដោយ</p>
 
           <div class="partner-card">
             <img src="images/logo-left.png" alt="Logo 1" class="partner-logo" />
@@ -276,7 +335,9 @@
             />
           </div>
 
-          <p class="social-heading">តាមដានបណ្តាញសង្គមរបស់ពួកយើង</p>
+          <p class="social-heading" data-i18n="social_heading">
+            តាមដានបណ្តាញសង្គមរបស់ពួកយើង
+          </p>
 
           <div class="social-links">
             <a
