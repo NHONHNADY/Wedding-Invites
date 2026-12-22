@@ -444,18 +444,55 @@ document.getElementById("addCalendarBtn")?.addEventListener("click", () => {
   link.click();
 });
 
-// ===== 7. MUSIC PLAYER (Auto-enable with first-gesture fallback) =====
+// ===== 7. MUSIC PLAYER (Smartphone-safe gesture unlock) =====
 const bgMusic = document.getElementById("bgMusic");
 const musicBtn = document.getElementById("musicBtn");
 let isPlaying = false;
+let gestureUnlockAttached = false;
 
 function syncMusicUi(playing) {
   isPlaying = playing;
-  if (musicBtn) musicBtn.textContent = playing ? "🎵" : "🔇";
+  if (musicBtn) {
+    musicBtn.textContent = playing ? "🎵" : "🔇";
+    musicBtn.setAttribute("aria-pressed", String(playing));
+  }
+}
+
+function attachGestureUnlock() {
+  if (gestureUnlockAttached || !bgMusic) return;
+  gestureUnlockAttached = true;
+
+  const unlockEvents = ["pointerup", "touchend", "click", "keydown"];
+
+  const unlockAudio = () => {
+    if (!bgMusic || isPlaying) return;
+    bgMusic
+      .play()
+      .then(() => {
+        syncMusicUi(true);
+        cleanupUnlock();
+      })
+      .catch(() => {
+        // Keep listeners attached if the browser still rejects (e.g., missing file)
+      });
+  };
+
+  function cleanupUnlock() {
+    gestureUnlockAttached = false;
+    unlockEvents.forEach((evt) => {
+      window.removeEventListener(evt, unlockAudio, true);
+    });
+  }
+
+  unlockEvents.forEach((evt) => {
+    window.addEventListener(evt, unlockAudio, { capture: true, passive: true });
+  });
 }
 
 function tryAutoPlayMusic() {
   if (!bgMusic) return;
+  bgMusic.playsInline = true;
+
   bgMusic
     .play()
     .then(() => {
@@ -463,20 +500,12 @@ function tryAutoPlayMusic() {
     })
     .catch(() => {
       syncMusicUi(false);
-      const unlockOnGesture = () => {
-        bgMusic
-          .play()
-          .then(() => syncMusicUi(true))
-          .catch(() => {});
-        window.removeEventListener("pointerdown", unlockOnGesture);
-        window.removeEventListener("keydown", unlockOnGesture);
-      };
-      window.addEventListener("pointerdown", unlockOnGesture, { once: true });
-      window.addEventListener("keydown", unlockOnGesture, { once: true });
+      attachGestureUnlock();
     });
 }
 
-musicBtn?.addEventListener("click", () => {
+musicBtn?.addEventListener("click", (e) => {
+  e.stopPropagation();
   if (!bgMusic) return;
   if (isPlaying) {
     bgMusic.pause();
@@ -484,12 +513,26 @@ musicBtn?.addEventListener("click", () => {
   } else {
     bgMusic
       .play()
-      .then(() => syncMusicUi(true))
-      .catch(() => {});
+      .then(() => {
+        syncMusicUi(true);
+      })
+      .catch(() => {
+        syncMusicUi(false);
+        attachGestureUnlock();
+      });
   }
 });
 
-window.addEventListener("DOMContentLoaded", tryAutoPlayMusic);
+bgMusic?.addEventListener("error", () => {
+  syncMusicUi(false);
+  if (musicBtn) musicBtn.title = "Audio file not found";
+});
+
+if (document.readyState === "loading") {
+  window.addEventListener("DOMContentLoaded", tryAutoPlayMusic, { once: true });
+} else {
+  tryAutoPlayMusic();
+}
 
 // ===== 8. KHQR USD / KHR TOGGLE =====
 const khqrImage = document.getElementById("khqrImage");
