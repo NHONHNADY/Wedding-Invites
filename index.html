@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="km">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>សិរីមង្គលអាពាហ៍ពិពាហ៍ - ញ៉ូញ ណាឌី &amp; អេង ពីសី</title>
+
+    <!-- Khmer Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=Koulen&family=Moul&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- Falling Pink Petals Layer -->
+    <div id="petals-container" aria-hidden="true"></div>
+
+    <!-- Fixed Background Photo -->
+    <div
+      class="fixed-bg"
+      id="heroBg"
+      style="background-image: url(&quot;images/hero-bg.jpg&quot;)"
+    ></div>
+    <div class="bg-overlay"></div>
+
+    <!-- Background Audio -->
+    <audio id="bgMusic" loop>
+      <source src="audio/wedding-song.mp3" type="audio/mpeg" />
+    </audio>
+
+    <!-- Floating Controls -->
+    <div class="floating-controls">
+      <button id="musicBtn" class="float-btn" title="Play / Pause Music">
+        🔇
+      </button>
+      <button
+        id="adminBtn"
+        class="float-btn"
+        title="Admin: Edit Guest, Images & Song"
+      >
+        ⚙️
+      </button>
+    </div>
+
+    <!-- Mobile-Centered Wrapper -->
+    <main class="invite-wrapper">
+      <!-- 1. HERO SECTION -->
+      <section class="section hero-section" id="home">
+        <h1 class="kh-title glow-text">សិរីមង្គលអាពាហ៍ពិពាហ៍</h1>
+
+        <div class="hero-spacer"></div>
+
+        <p class="sub-heading glow-text">សូមគោរពអញ្ជើញ</p>
+        <div class="gold-pill guest-banner">
+          <span id="guestNameDisplay">លោក ញ៉ាញ់ ណាឌី និងហាន់នី</span>
+        </div>
+
+        <p class="date-text" id="heroDateDisplay">
+          ថ្ងៃសៅរ៍ ១៣កើត ខែផល្គុន ឆ្នាំមមី អដ្ឋស័ក ព.ស.២៥៧០<br />
+          ត្រូវនឹងថ្ងៃទី២០ ខែមីនា ឆ្នាំ២០២៧ វេលាម៉ោង ៥:០០ ល្ងាច
+        </p>
+
+        <a href="#details" class="scroll-pill">
+          <span class="hand-icon">👆</span>
+          <span>
+            <strong>សូមអូសចុះក្រោម</strong><br />
+            <small>Scroll down</small>
+          </span>
+        </a>
+      </section>
+
+      <!-- 2. COUPLE & INVITATION SECTION -->
+      <section class="section" id="details">
+        <div class="couple-names">
+          <div class="name-col">
+            <span class="label">កូនប្រុស</span>
+            <h2 class="kh-name">ញ៉ូញ ណាឌី</h2>
+          </div>
+          <div class="heart-divider">♡</div>
+          <div class="name-col">
+            <span class="label">កូនស្រី</span>
+            <h2 class="kh-name">អេង ពីសី</h2>
+          </div>
+        </div>
+
+        <h3 class="section-heading">យើងខ្ញុំមានកិត្តិយសសូមគោរព<br />អញ្ជើញ</h3>
+
+        <p class="body-copy">
+          សម្តេច ទ្រង់ ឯកឧត្តម លោកជំទាវ លោកអ្នកឧកញ៉ា អ្នកឧកញ៉ា ឧកញ៉ា លោក លោកស្រី
+          អ្នកនាង កញ្ញា ព្រមទាំងប្រិយមិត្តអញ្ជើញចូលរួមជាអធិបតី
+          និងជាភ្ញៀវកិត្តិយស ដើម្បីប្រសិទ្ធពរជ័យសិរីសួស្តី ជ័យមង្គល
+          ក្នុងពិធីអាពាហ៍ពិពាហ៍ កូនប្រុសស្រី របស់យើងខ្ញុំ។
+        </p>
+
+        <div class="ornament-divider"><span></span><b>✦</b><span></span></div>
+
+        <div class="big-date">
+          <div class="month">ខែមិនា</div>
+          <div class="date-row">
+            <span class="day-text">ថ្ងៃសៅរ៍</span>
+            <span class="day-num">១៣</span>
+            <span class="time-text">ម៉ោង ៥ ល្ងាច</span>
+          </div>
+          <div class="year">២០២៧</div>
+        </div>
+      </section>
+
+      <!-- 3. COUNTDOWN & LOCATION SECTION -->
+      <section class="section" id="countdown-section">
+        <h3 class="section-heading">ចំនួនថ្ងៃរាប់ថយក្រោយ</h3>
+        <p class="date-text small">
+          ថ្ងៃសៅរ៍ ១៣កើត ខែបុស្ស ឆ្នាំមមី អដ្ឋស័ក ព.ស.២៥៧០<br />
+          ត្រូវនឹងថ្ងៃទី២០ ខែមីនា ឆ្នាំ២០២៥ វេលាម៉ោង ៥:០០ ល្ងាច
+        </p>
+
+        <div class="countdown-grid">
+          <div class="cd-box">
+            <span id="cdDays">00</span>
+            <small>ថ្ងៃ</small>
+          </div>
+          <div class="cd-box">
+            <span id="cdHours">00</span>
+            <small>ម៉ោង</small>
+          </div>
+          <div class="cd-box">
+            <span id="cdMinutes">00</span>
+            <small>នាទី</small>
+          </div>
+          <div class="cd-box">
+            <span id="cdSeconds">00</span>
+            <small>វិនាទី</small>
+          </div>
+        </div>
+
+        <button id="addCalendarBtn" class="gold-pill action-btn">
+          កត់ចូលក្នុងប្រតិទិនអ្នក
+        </button>
+
+        <h3 class="section-heading mt-lg">ទីតាំងកម្មវិធី</h3>
+        <p class="body-copy">
+          ភូមិត្រពាំងអូល ឃុំព្រៃព្នាយ ស្រុកសំរោងទង ខេត្តកំពង់ស្ពឺ
+        </p>
+
+        <div class="map-card">
+          <iframe
+            title="Wedding Location Map"
+            src="https://maps.google.com/maps?q=Kampong%20Speu%20Cambodia&t=&z=13&ie=UTF8&iwloc=&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
+
+        <a
+          class="gold-pill action-btn"
+          href="https://maps.app.goo.gl/XRNV1rngtbdcMd619"
+          target="_blank"
+          rel="noopener"
+        >
+          មើលក្នុង Google Map
+        </a>
+      </section>
+
+      <!-- 4. PHOTO GALLERY SECTION -->
+      <section class="section" id="gallery">
+        <h3 class="section-heading">កម្រងរូបភាព</h3>
+        <div class="gallery-grid">
+          <div class="gallery-item">
+            <img id="galImg1" src="images/gallery-1.jpeg" alt="Pre-wedding 1" />
+          </div>
+          <div class="gallery-item">
+            <img id="galImg2" src="images/gallery-2.jpeg" alt="Pre-wedding 2" />
+          </div>
+          <div class="gallery-item">
+            <img id="galImg3" src="images/gallery-3.jpeg" alt="Pre-wedding 3" />
+          </div>
+          <div class="gallery-item">
+            <img id="galImg4" src="images/gallery-4.jpeg" alt="Pre-wedding 4" />
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. THANK YOU & KHQR SECTION -->
+      <section class="section" id="thanks">
+        <div class="ornament-divider"><span></span><b>✦</b><span></span></div>
+        <h3 class="section-heading">សូមអរគុណ និងសូមអភ័យទោស</h3>
+        <p class="body-copy">
+          យើងខ្ញុំទាំងពីរ សូមថ្លែងអំណរគុណ យ៉ាងជ្រាលជ្រៅ ចំពោះវត្តមាន
+          ដ៏ឧត្តុង្គឧត្តមរបស់ សម្តេច ឯកឧត្តម លោកជំទាវ លោកអ្នកឧកញ៉ា អ្នកឧកញ៉ា
+          ឧកញ៉ា លោក លោកស្រី អ្នកនាង កញ្ញា ដែលបាន អញ្ជើញចូលរួមជា កិត្តិយស
+          ក្នុងពិធីសិរីសួស្តីអាពាហ៍ពិពាហ៍ របស់យើងខ្ញុំ នាពេលខាងមុខនេះ។
+          យើងខ្ញុំសូមការខន្តីអភ័យទោស ដែលពុំបានជូនលិខិតអញ្ជើញ ដោយផ្ទាល់ ។
+          ដោយការរាប់អានដ៏ខ្ពង់ខ្ពស់ពីយើងខ្ញុំ។
+        </p>
+
+        <h3 class="section-heading mt-lg">ចងដៃតាមរយៈ KHQR</h3>
+
+        <div class="qr-toggle">
+          <button class="qr-tab active" data-currency="usd">USD</button>
+          <button class="qr-tab" data-currency="khr">រៀល</button>
+        </div>
+
+        <div class="khqr-card">
+          <div class="khqr-header">ACLEDA' QR</div>
+          <div class="khqr-red-bar">KHQR</div>
+          <p class="khqr-name">Nhonh Nady</p>
+          <img id="khqrImage" src="images/khqr-usd.jpg" alt="ACLEDA KHQR" />
+          <div class="khqr-accounts">
+            <div class="acct-row">
+              <span>គណនី KHR:</span> <strong>096 396 8912</strong>
+            </div>
+            <div class="acct-row">
+              <span>គណនី USD:</span> <strong>096 396 8912</strong>
+            </div>
+          </div>
+          <div class="khqr-footer">ACLEDA BANK</div>
+        </div>
+      </section>
+
+      <!-- 6. RSVP, WISHES & FOOTER SECTION -->
+      <section class="section" id="wishes">
+        <div class="ornament-divider"><span></span><b>✦</b><span></span></div>
+        <h3 class="section-heading">សារជូនពរ</h3>
+
+        <form id="wishForm" class="glass-card">
+          <p class="form-title">បញ្ជាក់ពីវត្តមានអ្នក</p>
+
+          <input
+            type="text"
+            id="wishGuestName"
+            class="wish-input"
+            placeholder="ឈ្មោះរបស់អ្នក (ឧ. លោក ម៉េន ចៅរ៉ា)"
+            required
+          />
+
+          <div class="attendance-group">
+            <label class="att-pill">
+              <input type="radio" name="attendance" value="ចូលរួម" checked />
+              <span>✓ ចូលរួម</span>
+            </label>
+            <label class="att-pill decline">
+              <input type="radio" name="attendance" value="បដិសេធ" />
+              <span>✕ បដិសេធ</span>
+            </label>
+          </div>
+
+          <textarea
+            id="wishMessage"
+            class="wish-textarea"
+            rows="3"
+            placeholder="សារជូនពរ..."
+            required
+          ></textarea>
+
+          <button type="submit" class="gold-pill action-btn full-w">
+            ផ្ញើសារ
+          </button>
+        </form>
+
+        <div id="wishesList" class="wishes-list"></div>
+
+        <!-- UPDATED FOOTER -->
+        <footer class="footer-note">
+          <p class="footer-title">រចនាធៀបឌីជីថល ដោយ</p>
+
+          <div class="partner-card">
+            <img src="images/logo-left.png" alt="Logo 1" class="partner-logo" />
+            <span class="partner-x">×</span>
+            <img
+              src="images/logo-right.png"
+              alt="Logo 2"
+              class="partner-logo"
+            />
+          </div>
+
+          <p class="social-heading">តាមដានបណ្តាញសង្គមរបស់ពួកយើង</p>
+
+          <div class="social-links">
+            <a
+              href="https://t.me/nadynhonh"
+              target="_blank"
+              rel="noopener"
+              aria-label="Telegram"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                width="22"
+                height="22"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+              >
+                <path d="M22 2L11 13" />
+                <path d="M22 2l-7 20-4-9-9-4 20-7z" />
+              </svg>
+            </a>
+            <a
+              href="https://www.facebook.com/share/1FZQw4tUti/"
+              target="_blank"
+              rel="noopener"
+              aria-label="Facebook"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                width="22"
+                height="22"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+              >
+                <path
+                  d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"
+                />
+              </svg>
+            </a>
+            <a
+              href="https://www.tiktok.com/@user3811767433458?_r=1&_t=ZS-9CKqazHb32n"
+              target="_blank"
+              rel="noopener"
+              aria-label="TikTok"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                width="22"
+                height="22"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+              >
+                <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5" />
+              </svg>
+            </a>
+            <a
+              href="https://instagram.com/yourusername"
+              target="_blank"
+              rel="noopener"
+              aria-label="Instagram"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                width="22"
+                height="22"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+              >
+                <rect x="2" y="2" width="20" height="20" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" />
+              </svg>
+            </a>
+          </div>
+
+          <div class="ornament-divider footer-divider">
+            <span></span><b>✦</b><span></span>
+          </div>
+        </footer>
+      </section>
+    </main>
+
+    <!-- ADMIN / CUSTOMIZE MODAL -->
+    <div id="adminModal" class="modal hidden">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>Admin: Customize Invitation</h3>
+          <button id="closeAdmin" class="close-btn">✕</button>
+        </div>
+
+        <!-- Guest Name & Date Manager -->
+        <div class="admin-group">
+          <label>Guest Name (ភ្ញៀវកិត្តិយស)</label>
+          <input
+            type="text"
+            id="inputGuestName"
+            placeholder="ឧ. លោក ណាឌី និងកញ្ញា ពីសី"
+          />
+
+          <label class="mt-sm">Khmer Date Line (optional)</label>
+          <textarea
+            id="inputHeroDate"
+            rows="2"
+            placeholder="ថ្ងៃសៅរ៍ ១៣កើត..."
+          ></textarea>
+
+          <div class="admin-btn-row">
+            <button type="button" id="saveGuestBtn" class="small-gold-btn">
+              Save / Update Guest
+            </button>
+            <button
+              type="button"
+              id="copyGuestLinkBtn"
+              class="small-outline-btn"
+            >
+              Copy Link
+            </button>
+          </div>
+          <small id="copyLinkStatus"></small>
+
+          <div id="guestListContainer" class="guest-list"></div>
+        </div>
+
+        <div class="admin-group">
+          <label>Upload Background Song (.mp3)</label>
+          <input type="file" id="inputSong" accept="audio/*" />
+        </div>
+
+        <div class="admin-group">
+          <label>Hero / Background Image</label>
+          <input type="file" id="inputHeroBg" accept="image/*" />
+        </div>
+
+        <div class="admin-group">
+          <label>Gallery Images (Choose 1 to 4 photos)</label>
+          <input type="file" id="inputGallery" accept="image/*" multiple />
+        </div>
+
+        <div class="admin-group">
+          <label>KHQR Image (USD)</label>
+          <input type="file" id="inputQrUsd" accept="image/*" />
+        </div>
+
+        <div class="admin-group">
+          <label>KHQR Image (KHR / រៀល)</label>
+          <input type="file" id="inputQrKhr" accept="image/*" />
+        </div>
+      </div>
+    </div>
+
+    <script src="js/script.js"></script>
+  </body>
+</html>
